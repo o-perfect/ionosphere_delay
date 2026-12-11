@@ -1,2 +1,3 @@
 # Principle of Navigation: Topic 3 - Ionosphere delay estimation
+<img width="1057" height="562" alt="image" src="https://github.com/user-attachments/assets/68a51992-704e-4518-85d9-09a6d8a0662a" />
 
