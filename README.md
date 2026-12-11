@@ -2,5 +2,5 @@
 <img width="1057" height="562" alt="image" src="https://github.com/user-attachments/assets/68a51992-704e-4518-85d9-09a6d8a0662a" />
 
 ## Work separation
-Oliver : data pipeline, TEC computation
+Oliver : data pipeline, TEC computation \
 Mathis : background reading, IONEX file analysis, space-weather timeline, comparison with other sources, interpretation
