@@ -4,3 +4,6 @@
 ## Work separation
 Oliver : data pipeline, TEC computation \
 Mathis : background reading, IONEX file analysis, space-weather timeline, comparison with other sources, interpretation
+
+## Data timeline
+<img width="1032" height="707" alt="image" src="https://github.com/user-attachments/assets/c2c71d3c-32af-4daa-9165-c347a21b4545" />
