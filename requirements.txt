@@ -3,4 +3,7 @@ hatanaka
 numpy
 pandas
 matplotlib
+os
+glob
+xarray
 
