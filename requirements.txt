@@ -3,4 +3,5 @@ hatanaka
 numpy
 pandas
 matplotlib
+xarray
 
