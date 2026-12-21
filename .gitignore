@@ -2,3 +2,4 @@ __pycache__/
 .env
 venv
 .venv
+results/Flares/goes_xrsb_1minavg.xlsx
