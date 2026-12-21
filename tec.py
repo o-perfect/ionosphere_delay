@@ -37,17 +37,20 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 C = 299_792_458.0  # speed of light [m/s]
 F1, F2 = 1575.42e6, 1227.60e6  # GPS L1, L2 [Hz]
 LAM1, LAM2 = C / F1, C / F2
-K_TEC = F1**2 * F2**2 / (40.3 * (F1**2 - F2**2)) / 1e16  # TECU per metre of P2-P1 (~9.52)
-TECU_PER_NS = C * 1e-9 * K_TEC  # TECU per ns of DCB (~2.85)
-LAM_WL = C / (F1 - F2)  # wide-lane wavelength (~0.86 m)
+K_TEC = F1**2 * F2**2 / (40.3 * (F1**2 - F2**2)) / 1e16  # TECU per metre of P2-P1 (9.52)
+TECU_PER_NS = C * 1e-9 * K_TEC  # TECU per ns of DCB (2.85)
+LAM_WL = C / (F1 - F2)  # wide-lane wavelength (0.86 m)
 
 MU = 3.986005e14  # WGS-84 gravitational constant
 OMEGA_E = 7.2921151467e-5  # earth rotation rate [rad/s]
 RE = 6371e3  # mean earth radius for the thin-shell model [m]
 GPS_EPOCH = np.datetime64("1980-01-06T00:00:00")
+SHELL_H = 450e3 # ionospheric simple thinshell height [m]
+CUTOFF_DEG = 15.0 # cutoff for elevation angle for satellites
 
 
 def ecef_to_geodetic(x, y, z):
+    """XYZ in Earth centered earth fixed to Geodetic lat lon h using WGS-84"""
     a, f = 6378137.0, 1 / 298.257223563
     e2 = f * (2 - f)
     lon = np.arctan2(y, x)
@@ -61,7 +64,7 @@ def ecef_to_geodetic(x, y, z):
 
 
 def elev_azim(rx_xyz, sat_xyz):
-    # Elevation and azimuth [rad] of satellites (N x 3) seen from the receiver.
+    """Elevation and azimuth [rad] of satellites (N x 3, ECEF) seen from the receiver."""
     lat, lon, _ = ecef_to_geodetic(*rx_xyz)
     d = sat_xyz - np.asarray(rx_xyz)
     sl, cl, so, co = np.sin(lat), np.cos(lat), np.sin(lon), np.cos(lon)
@@ -72,7 +75,7 @@ def elev_azim(rx_xyz, sat_xyz):
 
 
 def pierce_point(lat, lon, el, az, h_shell):
-    # Ionospheric pierce point lat/lon [deg] and mapping function (thin shell).
+    """Ionospheric pierce point lat/lon [deg] and mapping function (thin shell)."""
     sin_z = RE / (RE + h_shell) * np.cos(el)  # zenith angle at the shell
     mapping = 1 / np.sqrt(1 - sin_z**2)
     psi = np.pi / 2 - el - np.arcsin(sin_z)  # earth-central angle
