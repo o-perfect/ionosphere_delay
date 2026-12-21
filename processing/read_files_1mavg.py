@@ -4,9 +4,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 import glob, os
 
-folder = r"C:\Users\mathi\Documents\NAVIGATION\Project\ionosphere_delay\data\GOES\1mavg"
+script_dir = os.path.dirname(os.path.abspath(__file__))
+root = os.path.abspath(os.path.join(script_dir,".."))
+folder = os.path.join(root,"data", "GOES", "1mavg")
 files = sorted(glob.glob(os.path.join(folder,"*.nc")))
-print(len(files),"files")
+out_dir = os.path.join(root,"results","Flares")
+os.makedirs(out_dir,exist_ok=True)
+
 
 def read_day(path):
     ds = xr.open_dataset(path, decode_times=False)
@@ -36,4 +40,10 @@ for level, name in [(1e-6,"C"), (1e-5,"M"), (1e-4,"X")]:
     ax.text(full["time_utc"].iloc[0], level,name)
 ax.set_ylabel("XRS-B flux (W/m²)")
 ax.legend()
+
+fig.savefig(os.path.join(out_dir,"1min_avg.png"),dpi=150,bbox_inches="tight")
+# Save the results as csv
+full[["time_utc","xrsb_flux","xrsb_flag","is_day"]].to_csv(os.path.join(out_dir,"goes_xrsb_1minavg.csv"),index=False)
+
 plt.show()
+
